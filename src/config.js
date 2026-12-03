@@ -47,3 +47,17 @@ export function mensajeWhatsApp(invitado, url) {
     `Con cariño, ${EVENTO.quinceanera}`,
   ].join('\n')
 }
+
+// Mensaje para recordar a quienes ya recibieron la invitación pero no han respondido
+export function mensajeRecordatorio(invitado, url) {
+  return [
+    `¡Hola, ${invitado.familia}!`,
+    '',
+    `Te recuerdo con mucho cariño mi fiesta de XV años el ${EVENTO.fecha}. Me encantaría saber si podrán acompañarme.`,
+    '',
+    'Puedes confirmar tu asistencia aquí:',
+    url,
+    '',
+    `Con cariño, ${EVENTO.quinceanera}`,
+  ].join('\n')
+}

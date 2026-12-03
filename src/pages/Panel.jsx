@@ -7,6 +7,7 @@ import { exportarExcel } from '../lib/excel'
 import Resumen from '../components/Resumen'
 import FormularioInvitado from '../components/FormularioInvitado'
 import DialogoImportar from '../components/DialogoImportar'
+import DialogoEnvioMasivo from '../components/DialogoEnvioMasivo'
 
 const FILTROS = [
   { id: 'todos', nombre: 'Todos', fn: () => true },
@@ -38,6 +39,7 @@ export default function Panel() {
   const [filtro, setFiltro] = useState('todos')
   const [editando, setEditando] = useState(null) // null | 'nuevo' | invitado
   const [importando, setImportando] = useState(false)
+  const [envioMasivo, setEnvioMasivo] = useState(false)
   const [aviso, setAviso] = useState('')
 
   const cargar = useCallback(async () => {
@@ -129,6 +131,7 @@ export default function Panel() {
               placeholder="Buscar por nombre o teléfono" aria-label="Buscar familia" />
             <div className="herramientas-botones">
               <button className="btn" onClick={() => setImportando(true)}>Importar Excel</button>
+              <button className="btn" onClick={() => setEnvioMasivo(true)} disabled={!invitados.length}>Envío masivo</button>
               <button className="btn" onClick={() => exportarExcel(invitados)} disabled={!invitados.length}>Exportar</button>
               <button className="btn btn-primario" onClick={() => setEditando('nuevo')}>Agregar familia</button>
             </div>
@@ -207,6 +210,9 @@ export default function Panel() {
           onCerrar={() => setEditando(null)}
           onGuardado={terminar}
         />
+      )}
+      {envioMasivo && (
+        <DialogoEnvioMasivo invitados={invitados} onCerrar={() => { setEnvioMasivo(false); cargar() }} />
       )}
       {importando && (
         <DialogoImportar invitados={invitados} onCerrar={() => setImportando(false)} onImportado={terminar} />
