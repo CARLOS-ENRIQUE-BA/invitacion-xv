@@ -1,0 +1,196 @@
+/* Invitación de XV años: lienzo de 428 px que se escala al ancho de la pantalla */
+.xv-pagina {
+  min-height: 100vh;
+  position: relative;
+  background-color: #eef3f6;
+  display: flex;
+  justify-content: center;
+  overflow-x: hidden;
+}
+.xv-fondo-fijo {
+  position: fixed; inset: 0; z-index: 0;
+  background-position: center; background-size: cover; background-repeat: no-repeat;
+  pointer-events: none;
+}
+.xv-lienzo {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  overflow: hidden;
+  background-repeat: repeat;
+  background-size: 428px 760.63px;
+  background-position: top left;
+  box-shadow: 0 0 40px rgba(17, 46, 102, 0.18);
+}
+
+.f-kaisei { font-family: 'Kaisei Decol', Georgia, serif; font-weight: 500; }
+.f-kaisei-r { font-family: 'Kaisei Decol', Georgia, serif; font-weight: 400; }
+.f-script { font-family: 'Kapakana', cursive; font-weight: 400; }
+.f-barra { font-family: 'Libre Barcode 39 Extended Text', monospace; font-weight: 400; }
+
+.pieza { position: absolute; margin: 0; }
+.pieza-giro { position: relative; width: 100%; height: 100%; }
+.pieza-giro img { display: block; pointer-events: none; user-select: none; }
+.texto { line-height: normal; overflow-wrap: break-word; font-style: normal; }
+.interlineado { line-height: 1.15; }
+/* Resplandor suave detrás de las letras oscuras para leerlas sobre las vetas del mármol */
+.halo { text-shadow: 0 0 6px rgba(255, 255, 255, .95), 0 0 14px rgba(255, 255, 255, .7); }
+
+.enmascarada { -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.enmascarada img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.solo-lectores {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Velo translúcido para leer textos sobre zonas oscuras del mármol */
+.velo {
+  background: rgba(255, 255, 255, .42);
+  -webkit-backdrop-filter: blur(1px); backdrop-filter: blur(1px);
+  box-shadow: 0 8px 30px rgba(17, 46, 102, .1);
+  border: 1px solid rgba(193, 159, 79, .55);
+}
+
+/* Itinerario */
+.itinerario-paso { display: flex; flex-direction: column; gap: 2px; color: #326e92; }
+.itinerario-paso.izq { text-align: right; }
+.itinerario-paso p, .itinerario-paso h3 { margin: 0; line-height: 1.2; }
+.itinerario-hora { font-size: 15px; }
+.itinerario-titulo { font-size: 30px; color: #9c7a2e; line-height: 1.1 !important; }
+.itinerario-lugar { font-size: 15px; }
+
+/* Calendario */
+.f-roboto { font-family: 'Roboto', system-ui, sans-serif; }
+.calendario-mes { font-weight: 700; }
+.calendario { height: 206px; color: #fff; font-family: 'Roboto', system-ui, sans-serif; }
+.calendario-semana { position: absolute; top: 0; width: 36px; height: 14px; font-size: 13px; text-align: center; }
+.calendario-dia {
+  position: absolute; width: 36px; height: 36px; display: grid; place-items: center;
+  font-size: 15px; border-radius: 18px;
+}
+
+/* Botones de ubicación */
+.boton-ubicacion {
+  width: 130px; height: 30px; border-radius: 10px; background: #326e92;
+  color: #fff; font-size: 13px; text-decoration: none;
+  transition: background .2s;
+}
+.boton-ubicacion:hover, .boton-ubicacion:focus-visible { background: #112e66; }
+.boton-ubicacion::after { content: ''; position: absolute; inset: -9px -4px; } /* área táctil más grande */
+.boton-ubicacion img { position: absolute; top: 9px; left: 14px !important; }
+.boton-ubicacion span { position: absolute; left: 73px; top: 50%; translate: -50% -50%; white-space: nowrap; }
+
+/* Carrusel 3D en abanico */
+.coverflow { perspective: 520px; transform-style: preserve-3d; touch-action: pan-y; }
+.coverflow-foto {
+  position: absolute; top: 0; padding: 0; border: 0; background: none; cursor: pointer;
+  border-radius: 8px; overflow: hidden;
+  box-shadow: 0 14px 30px rgba(17, 46, 102, .35);
+  transition: transform .7s cubic-bezier(.22, .8, .25, 1), opacity .5s, filter .7s;
+  filter: brightness(.92) saturate(.95);
+  -webkit-tap-highlight-color: transparent;
+}
+.coverflow-foto.activa {
+  filter: none; cursor: default; outline: 2px solid #c19f4f; outline-offset: -2px;
+  box-shadow: 0 16px 34px rgba(17, 46, 102, .4), 0 0 0 4px rgba(255, 255, 255, .55);
+}
+.coverflow-foto img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; user-select: none; }
+.carrusel-flecha {
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border: 0; padding: 0; background: none; cursor: pointer; z-index: 2;
+}
+.carrusel-flecha img { display: block; }
+
+/* Confirmación */
+.boton-respuesta {
+  width: 113px; height: 37px; border: 0; border-radius: 10px; padding: 0;
+  background: #326e92; color: #fff; font-size: 12px; cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+.boton-respuesta:hover, .boton-respuesta:focus-visible { background: #112e66; }
+.boton-respuesta:active { transform: scale(.97); }
+.boton-respuesta img { position: absolute; }
+.boton-respuesta span { position: absolute; top: 50%; translate: -50% -50%; white-space: nowrap; }
+.estado-respuesta {
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font: 500 13px 'Kaisei Decol', Georgia, serif;
+}
+.enlace-cambiar {
+  translate: -50% 0; border: 0; background: none; padding: 4px 8px;
+  color: #326e92; font-size: 14px; text-decoration: underline; cursor: pointer; white-space: nowrap;
+}
+.colores-reservados span {
+  position: absolute; top: 0; height: 47px; border: .5px solid #000; border-radius: 10px;
+}
+
+:where(.xv-lienzo) :focus-visible { outline: 2px solid #c19f4f; outline-offset: 3px; }
+
+/* Diálogo de confirmación */
+.dialogo-xv {
+  width: min(360px, calc(100% - 32px)); border: 1px solid #c19f4f; border-radius: 18px; padding: 0;
+  background: #fbfaf7; color: #112e66; font-family: 'Kaisei Decol', Georgia, serif;
+}
+.dialogo-xv::backdrop { background: rgba(17, 46, 102, .55); }
+.dialogo-xv-cuerpo { padding: 28px 24px 22px; display: flex; flex-direction: column; gap: 14px; text-align: center; }
+.dialogo-xv p { margin: 0; font-size: 15px; line-height: 1.45; color: #1d2b44; }
+.dialogo-titulo { margin: 0; font: 400 40px/1.1 'Kapakana', cursive; color: #112e66; }
+.dialogo-opciones { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.dialogo-opciones button {
+  width: 48px; height: 48px; border-radius: 50%; border: 1px solid #c19f4f; background: #fff;
+  color: #112e66; font: 500 20px 'Kaisei Decol', Georgia, serif; cursor: pointer;
+}
+.dialogo-opciones button.activo { background: #326e92; border-color: #326e92; color: #fff; }
+.dialogo-principal {
+  min-height: 46px; border: 0; border-radius: 12px; background: #326e92; color: #fff;
+  font: 500 15px 'Kaisei Decol', Georgia, serif; cursor: pointer;
+}
+.dialogo-principal:hover:not(:disabled) { background: #112e66; }
+.dialogo-principal:disabled { opacity: .6; cursor: default; }
+.dialogo-secundario {
+  min-height: 40px; border: 0; background: none; color: #326e92;
+  font: 500 14px 'Kaisei Decol', Georgia, serif; text-decoration: underline; cursor: pointer;
+}
+.dialogo-error { color: #9b1c1c !important; font-size: 14px !important; }
+
+/* Pantallas de carga y aviso */
+.xv-aviso {
+  min-height: 100vh; display: grid; place-items: center; padding: 24px; text-align: center;
+  background-size: 428px auto; color: #112e66; font-family: 'Kaisei Decol', Georgia, serif;
+}
+.xv-aviso h1 { margin: 0 0 8px; font: 400 48px 'Kapakana', cursive; }
+.xv-aviso p { margin: 0; }
+
+/* Animaciones al hacer scroll */
+@media (prefers-reduced-motion: no-preference) {
+  .con-animaciones [data-revelar] {
+    opacity: 0;
+    transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
+  }
+  .con-animaciones [data-revelar='subir'] { transform: translateY(22px); }
+  .con-animaciones [data-revelar='flor'] { transform: scale(.85); transition-duration: 1.2s; }
+  .con-animaciones [data-revelar='linea'] { transform: scaleY(.05); transition-duration: 1.6s; }
+  .con-animaciones [data-revelar='portada'] { transform: scale(1.04); transition-duration: 1.6s; }
+  .con-animaciones [data-revelar].revelado { opacity: 1; transform: none; }
+}
+
+/* Botón de música: flota en la esquina mientras se hace scroll */
+.musica {
+  position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 50;
+  width: 52px; height: 52px; border-radius: 50%; padding: 0; cursor: pointer;
+  display: grid; place-items: center;
+  border: 1.5px solid #c19f4f; background: rgba(17, 46, 102, .88); color: #fff;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  box-shadow: 0 6px 18px rgba(17, 46, 102, .35);
+  transition: transform .2s, background .2s;
+}
+.musica:hover { background: #112e66; }
+.musica:active { transform: scale(.94); }
+.musica:focus-visible { outline: 2px solid #c19f4f; outline-offset: 3px; }
+.musica svg { display: block; }
+.musica-ondas { position: absolute; inset: -1.5px; border-radius: 50%; border: 1.5px solid #c19f4f; pointer-events: none; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .musica.sonando .musica-ondas { animation: ondas 2s ease-out infinite; }
+  .musica.sonando .musica-ondas:nth-child(2) { animation-delay: 1s; }
+}
+@keyframes ondas { from { transform: scale(1); opacity: .7; } to { transform: scale(1.7); opacity: 0; } }

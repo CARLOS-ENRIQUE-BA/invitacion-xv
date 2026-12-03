@@ -1,0 +1,58 @@
+// Rutas de las imágenes del diseño (se descargan con `npm run imagenes` a public/invitacion/)
+const r = (archivo) => `/invitacion/${archivo}`
+
+export const IMG = {
+  fondo: r('fondo-marmol.png'),
+  acuarela: r('acuarela.png'),
+  florRamo: r('flor-ramo.png'),
+  floresEsquina: r('flores-esquina.png'),
+  hoja: r('hoja.png'),
+  rama: r('rama.png'),
+  florAbierta: r('flor-abierta.png'),
+  floresArreglo: r('flores-arreglo.png'),
+  flor36: r('flor-36.png'),
+  flor28: r('flor-28.png'),
+  iconoMisa: r('icono-misa.png'),
+  fotoRecepcion: r('foto-recepcion.png'),
+  iconoRecepcion: r('icono-recepcion.png'),
+  ramaLarga: r('rama-larga.png'),
+  flor52: r('flor-52.png'),
+  flor57: r('flor-57.png'),
+  vestido: r('vestido.png'),
+  fotoSala: r('foto-sala.png'),
+  fotoVestido: r('foto-vestido.png'),
+  iconoSobre: r('icono-sobre.png'),
+  fotoRetrato: r('foto-retrato.png'),
+  boleto: r('boleto.png'),
+  iconoBaile: r('icono-baile.png'),
+  iconoCena: r('icono-cena.png'),
+  iconoVals: r('icono-vals.png'),
+  fotoParroquia: r('foto-parroquia.png'),
+  fotoPortada: r('foto-portada.png'),
+  marcoHexGirado: r('marco-hexagono-girado.svg'),
+  marcoHex: r('marco-hexagono.svg'),
+  lineaFecha: r('linea-fecha.svg'),
+  mascaraSala: r('mascara-sala.svg'),
+  mascaraVestido: r('mascara-vestido.svg'),
+  flechaIzq: r('flecha-izq.svg'),
+  flechaDer: r('flecha-der.svg'),
+  mascaraRetrato: r('mascara-retrato.svg'),
+  iconoX: r('icono-x.svg'),
+  iconoCheck: r('icono-check.svg'),
+  lineaItinerario: r('linea-itinerario.svg'),
+  puntoItinerario: r('punto-itinerario.svg'),
+  corazon: r('corazon.svg'),
+  pin: r('pin.svg'),
+  mascaraPortada: r('mascara-portada.svg'),
+}
+
+// Fotos del carrusel, en orden. Para agregar más, ponlas en public/invitacion/
+// y añádelas aquí. `espejo` voltea la foto horizontalmente, como en el diseño.
+export const GALERIA = [
+  { src: r('galeria-1.jpg'), espejo: true },
+  { src: r('galeria-2.jpg') },
+  { src: r('galeria-3.jpg') },
+  { src: r('galeria-4.jpg') },
+  { src: r('galeria-5.PNG') },
+  { src: r('galeria-6.jpg') },
+]
