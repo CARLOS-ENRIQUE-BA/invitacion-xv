@@ -22,12 +22,12 @@ export default function CuentaRegresiva({ inicioISO }) {
 
   return (
     <>
-      <Texto x={226.5} y={3481} centro nowrap fuente="s" size={70} className="cuenta-numeros" revelar="aparecer">
+      <Texto x={226.5} y={3717} centro nowrap fuente="s" size={70} className="cuenta-numeros" revelar="aparecer">
         <span aria-hidden="true">{dos(t.dias)}:{dos(t.horas)}:{dos(t.min)}:{dos(t.seg)}</span>
         <span className="solo-lectores">{etiqueta}</span>
       </Texto>
       {[['Días', 92.5], ['Horas', 174.5], ['Minutos', 261], ['Segundos', 354.5]].map(([txt, x]) => (
-        <Texto key={txt} x={x} y={3538} centro nowrap fuente="s" size={30} color="#112e66" revelar="aparecer">
+        <Texto key={txt} x={x} y={3774} centro nowrap fuente="s" size={30} color="#112e66" revelar="aparecer">
           <span aria-hidden="true">{txt}</span>
         </Texto>
       ))}

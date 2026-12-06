@@ -44,6 +44,13 @@ export const IMG = {
   corazon: r('corazon.svg'),
   pin: r('pin.svg'),
   mascaraPortada: r('mascara-portada.svg'),
+  // Nuevos del diseño actualizado
+  marcoHexagonos: r('marco-hexagonos.svg'),
+  fotoDedicatoria: r('foto-dedicatoria.png'),
+  mascaraDedicatoria: r('mascara-dedicatoria.svg'),
+  iconoLluviaSobres: r('icono-lluvia-sobres.png'),
+  iconoRegalo: r('icono-regalo.png'),
+  iconoHoraLoca: r('icono-hora-loca.png'),
 }
 
 // Fotos del carrusel, en orden. Para agregar más, ponlas en public/invitacion/

@@ -8,7 +8,7 @@ export const EVENTO = {
   // Se usa en el mensaje de WhatsApp
   fecha: 'sábado 9 de enero de 2027',
   // Inicio del evento para la cuenta regresiva (hora de Tuxtla, UTC-6)
-  inicioISO: '2027-01-09T14:00:00-06:00',
+  inicioISO: '2027-01-09T17:00:00-06:00',
   fechaTarjeta: { diaSemana: 'SÁBADO', dia: '9', mes: 'ENERO', anio: '2027' },
 
   dedicatoria:
@@ -18,14 +18,23 @@ export const EVENTO = {
   madre: 'Diana Laura García Mendez',
   padrinos: ['Israel Rosas Guerrero', 'María del Socorro Alfaro Castro'],
 
+  // Fecha límite para confirmar (aparece en la sección de confirmación)
+  fechaLimite: '20 de diciembre del 2026',
+
+  vestimenta: 'Con mucho cariño, te pido reservar estos colores para mí: plata y azul cielo.',
+  regaloTexto:
+    'Tu compañía en este día tan especial es el mejor regalo, pero si deseas darme un obsequio, aquí tienes algunas opciones:',
+  // Frase final, debajo de la fecha límite. Déjala vacía ('') para no mostrar nada.
+  fraseFinal: 'Los mejores recuerdos se crean con personas especiales, gracias por acompañarnos.',
+
   misa: {
-    hora: '2:00 PM',
+    hora: '5:00 PM',
     lugar: ['Parroquia de la', 'Santa Cruz de Terán'],
     direccion: 'Avenida 1, Norte Oriente S/N, Terán, 29052 Tuxtla Gutiérrez, Chis.',
     mapa: mapa('Parroquia de la Santa Cruz de Terán, Tuxtla Gutiérrez, Chiapas'),
   },
   recepcion: {
-    hora: '2:00 PM',
+    hora: '6:30 PM',
     lugar: 'GALAS DEL SOL',
     direccion: 'Carr. Chicoasen, Zona Sin Asignación de Nombre de Col 30, 29020 Tuxtla Gutiérrez, Chis.',
     mapa: mapa('Galas del Sol, Carretera Chicoasén, Tuxtla Gutiérrez, Chiapas'),

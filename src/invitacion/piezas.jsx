@@ -6,6 +6,7 @@ const FUENTES = {
   kr: 'f-kaisei-r',   // Kaisei Decol Regular
   s: 'f-script',      // Kapakana
   barra: 'f-barra',   // Libre Barcode 39 Extended Text
+  allison: 'f-allison', // Allison
 }
 
 // Aumento de los textos chicos respecto al diseño, para que se lean bien en el celular.
@@ -18,9 +19,9 @@ function aumento(size) {
   return 1
 }
 
-/** Texto posicionado. `centro` centra en x; `derecha` alinea a la derecha terminando en x; `medioY` centra en y; `arriba` hace que el texto termine en y. */
+/** Texto posicionado. `centro` centra en x; `derecha` alinea a la derecha terminando en x; `medioY` centra en y; `arriba` hace que el texto termine en y; `justificado` alinea a ambos lados (la última línea va centrada). */
 export function Texto({
-  x, y, w, centro, derecha, medioY, arriba, fuente = 'k', size, color = '#000', nowrap,
+  x, y, w, centro, derecha, medioY, arriba, justificado, fuente = 'k', size, color = '#000', nowrap,
   as: Tag = 'p', revelar = 'subir', className = '', style, children,
 }) {
   const k = aumento(size)
@@ -28,7 +29,7 @@ export function Texto({
   const ancho = w && k > 1 ? w * 1.12 : w
   return (
     <Tag
-      className={`pieza texto ${FUENTES[fuente]} ${color.toLowerCase() === '#fff' ? '' : 'halo'} ${className}`}
+      className={`pieza texto ${FUENTES[fuente]} ${className}`}
       data-revelar={revelar || undefined}
       style={{
         left: derecha ? x - ancho : x,
@@ -36,7 +37,9 @@ export function Texto({
         width: ancho,
         fontSize: size * k,
         color,
-        textAlign: centro ? 'center' : derecha ? 'right' : undefined,
+        textAlign: justificado ? 'justify' : centro ? 'center' : derecha ? 'right' : undefined,
+        textAlignLast: justificado ? 'center' : undefined,
+        hyphens: justificado ? 'auto' : undefined,
         whiteSpace: nowrap ? 'nowrap' : undefined,
         translate: `${centro ? '-50%' : '0'} ${medioY ? '-50%' : arriba ? '-100%' : '0'}`,
         ...style,

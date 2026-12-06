@@ -12,11 +12,11 @@ export default function Confirmacion({ inv, onResponder }) {
 function PaseFijo() {
   return (
     <>
-      <Deco src={IMG.boleto} x={97} y={6650} bw={233} bh={556} w={556} h={233} rot={90} revelar="aparecer" />
-      <Texto x={213.5} y={6710} w={209} centro fuente="s" size={47} color="#c19f4f" className="interlineado">
+      <Deco src={IMG.boleto} x={97} y={6959} bw={233} bh={556} w={556} h={233} rot={90} revelar="aparecer" />
+      <Texto x={210} y={7002} w={206} centro fuente="allison" size={46} color="#c19f4f" className="interlineado">
         PASE DE ACCESO
       </Texto>
-      <Texto x={214} y={7137.5} w={212} centro medioY fuente="barra" size={47} color="#c19f4f">
+      <Texto x={214} y={7445.5} w={212} centro medioY fuente="barra" size={47} color="#c19f4f">
         <span aria-hidden="true">MisXV</span>
       </Texto>
     </>
@@ -27,9 +27,9 @@ function PaseGeneral() {
   return (
     <>
       <PaseFijo />
-      <Texto x={213.5} y={6850} w={153} centro size={16} color="#fff">Tu pase personal</Texto>
-      <Texto x={213.5} y={6961.5} centro medioY nowrap fuente="s" size={60} color="#c19f4f">XV</Texto>
-      <Texto x={213.5} y={7430} w={280} centro size={13} color="#326e92">
+      <Texto x={213.5} y={7160} w={153} centro size={16} color="#fff">Tu pase personal</Texto>
+      <Texto x={213.5} y={7274.5} centro medioY nowrap fuente="s" size={60} color="#c19f4f">XV</Texto>
+      <Texto x={213.5} y={7740} w={280} centro size={13} color="#326e92">
         Para confirmar tu asistencia, abre el enlace personal que te envié por WhatsApp.
       </Texto>
     </>
@@ -69,34 +69,34 @@ function ConfirmacionPersonal({ inv, onResponder }) {
   return (
     <>
       <PaseFijo />
-      <Texto x={213.5} y={6961.5} centro medioY nowrap fuente="k" size={50} color="#c19f4f" className="pase-numero">
+      <Texto x={213.5} y={7274.5} centro medioY nowrap fuente="k" size={50} color="#c19f4f" className="pase-numero">
         {numero}
       </Texto>
-      <Texto x={213.5} y={6816} w={153} centro size={16} color="#fff">{inv.familia}</Texto>
-      <Texto x={213.5} y={6891} centro nowrap size={16} color="#fff">
+      <Texto x={213.5} y={7135} w={153} centro size={16} color="#fff">{inv.familia}</Texto>
+      <Texto x={213.5} y={7201} centro nowrap size={16} color="#fff">
         {inv.estado === 'confirmado' && !editando ? 'Confirmados' : 'Pase para'}
       </Texto>
 
       {respondio ? (
         <>
-          <Bloque x={81} y={7434} w={265} h={37} color="#326e92" radius={10} className="estado-respuesta" revelar={false}>
+          <Bloque x={81} y={7744} w={265} h={37} color="#326e92" radius={10} className="estado-respuesta" revelar={false}>
             {inv.estado === 'confirmado'
               ? `Asistencia confirmada · ${inv.confirmados} ${inv.confirmados === 1 ? 'lugar' : 'lugares'}`
               : 'Registramos que no podrán asistir'}
           </Bloque>
-          <button type="button" className="pieza enlace-cambiar f-kaisei" style={{ left: 213.5, top: 7475 }}
+          <button type="button" className="pieza enlace-cambiar f-kaisei" style={{ left: 213.5, top: 7785 }}
             onClick={() => setEditando(true)}>
             Cambiar mi respuesta
           </button>
         </>
       ) : (
         <>
-          <button type="button" className="pieza boton-respuesta f-kaisei" style={{ left: 81, top: 7434 }}
+          <button type="button" className="pieza boton-respuesta f-kaisei" style={{ left: 81, top: 7744 }}
             onClick={() => { setError(''); setPaso('rechazar') }}>
             <img src={IMG.iconoX} alt="" width="13" height="13" style={{ left: 15, top: 13 }} />
             <span style={{ left: 69.5 }}>RECHAZAR</span>
           </button>
-          <button type="button" className="pieza boton-respuesta f-kaisei" style={{ left: 233, top: 7434 }}
+          <button type="button" className="pieza boton-respuesta f-kaisei" style={{ left: 233, top: 7744 }}
             onClick={abrirConfirmar}>
             <img src={IMG.iconoCheck} alt="" width="19" height="22" style={{ left: 12, top: 8 }} />
             <span style={{ left: 69.5 }}>CONFIRMAR</span>
