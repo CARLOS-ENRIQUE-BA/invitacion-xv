@@ -4,6 +4,8 @@ import { supabase } from '../lib/supabase'
 import { EVENTO } from '../config'
 import { IMG } from '../invitacion/imagenes'
 import InvitacionXV from '../invitacion/InvitacionXV'
+import PantallaCarga from '../invitacion/PantallaCarga'
+import '../invitacion/invitacion.css'
 
 function Aviso({ titulo, children }) {
   return (
@@ -38,7 +40,7 @@ export default function Invitacion() {
     setInv(data[0])
   }
 
-  if (estado === 'cargando') return <Aviso titulo="Mis XV años" />
+  if (estado === 'cargando') return <PantallaCarga avance={0.05} />
   if (estado === 'no_existe') {
     return <Aviso titulo="Invitación no encontrada">Revisa que el enlace esté completo o pide uno nuevo a quien te lo envió.</Aviso>
   }

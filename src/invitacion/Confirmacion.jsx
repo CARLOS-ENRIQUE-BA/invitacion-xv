@@ -13,8 +13,8 @@ function PaseFijo() {
   return (
     <>
       <Deco src={IMG.boleto} x={97} y={6959} bw={233} bh={556} w={556} h={233} rot={90} revelar="aparecer" />
-      <Texto x={210} y={7002} w={206} centro fuente="allison" size={46} color="#c19f4f" className="interlineado">
-        PASE DE ACCESO
+      <Texto x={213.5} y={6996} w={210} centro fuente="s" size={62} color="#c19f4f" className="pase-titulo">
+        Pase De Acceso
       </Texto>
       <Texto x={214} y={7445.5} w={212} centro medioY fuente="barra" size={47} color="#c19f4f">
         <span aria-hidden="true">MisXV</span>

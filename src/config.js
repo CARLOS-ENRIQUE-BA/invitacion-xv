@@ -16,6 +16,8 @@ export const EVENTO = {
     'por estar a mi lado en cada momento. A partir de hoy comienzan nuevos caminos por recorrer, nuevas etapas ' +
     'para mi vida. Este día tan anhelado ha llegado y hoy quiero compartir contigo un día inolvidable para mí.',
   madre: 'Diana Laura García Mendez',
+  // Escribe aquí el nombre de la abuela. Si lo dejas vacío (''), no aparece.
+  abuela: 'Ana Irene Méndez Pérez',
   padrinos: ['Israel Rosas Guerrero', 'María del Socorro Alfaro Castro'],
 
   // Fecha límite para confirmar (aparece en la sección de confirmación)

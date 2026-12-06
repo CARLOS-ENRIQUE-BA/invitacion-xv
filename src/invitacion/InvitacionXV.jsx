@@ -6,6 +6,7 @@ import CuentaRegresiva from './CuentaRegresiva'
 import Carrusel from './Carrusel'
 import Confirmacion from './Confirmacion'
 import Musica from './Musica'
+import PantallaCarga, { usePrecarga } from './PantallaCarga'
 import './invitacion.css'
 
 const ANCHO = 428
@@ -71,10 +72,11 @@ function useFondoEspejo(src) {
 }
 
 /** Muestra con animación cada elemento marcado con data-revelar cuando entra en pantalla. */
-function useRevelar(ref) {
+function useRevelar(ref, activo = true) {
   useEffect(() => {
     const raiz = ref.current
     if (!raiz || !('IntersectionObserver' in window)) return
+    if (!activo) { raiz.classList.add('con-animaciones'); return }
     raiz.classList.add('con-animaciones')
     const obs = new IntersectionObserver((entradas) => {
       for (const e of entradas) {
@@ -83,7 +85,7 @@ function useRevelar(ref) {
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 })
     raiz.querySelectorAll('[data-revelar]').forEach((el) => obs.observe(el))
     return () => obs.disconnect()
-  }, [ref])
+  }, [ref, activo])
 }
 
 function BotonUbicacion({ x, y, href, pinX }) {
@@ -171,10 +173,22 @@ const ITINERARIO = [
 export default function InvitacionXV({ inv, onResponder }) {
   const k = useEscala()
   const lienzo = useRef(null)
-  useRevelar(lienzo)
+  // Pantalla de carga: espera las imágenes antes de mostrar la invitación
+  const { avance, listo } = usePrecarga([...Object.values(IMG), ...GALERIA.map((g) => g.src)])
+  const [fase, setFase] = useState('cerrado') // cerrado | abriendo | saliendo | abierta
+  function entrar() {
+    window.scrollTo(0, 0)
+    const rapido = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    setFase('abriendo')
+    setTimeout(() => setFase('saliendo'), rapido ? 50 : 2000)
+    setTimeout(() => setFase('abierta'), rapido ? 700 : 2900)
+  }
+  useRevelar(lienzo, fase === 'saliendo' || fase === 'abierta')
   const f = EVENTO.fechaTarjeta
   const fondo = useFondoEspejo(IMG.fondo)
   const tamFondo = fondo.espejo ? '856px 1521.26px' : '428px 760.63px'
+  // Espacio extra cuando se muestra a la abuela
+  const dyAbuela = EVENTO.abuela ? 85 : 0
 
   return (
     <div className="xv-pagina">
@@ -207,14 +221,22 @@ export default function InvitacionXV({ inv, onResponder }) {
         <RamilleteDerecho />
 
         {/* Dedicatoria a mamá y padrinos */}
-        <Texto x={214} y={1205} centro nowrap size={16}>Con la bendición de Dios<br />y el amor de mi madre.</Texto>
-        <Texto x={214} y={1377} centro nowrap size={16}>Y la compañía de mis padrinos</Texto>
-        <Texto x={214} y={1566} centro nowrap size={16}>Tengo el honor de invitarte<br />a celebrar mis<br />XV AÑOS</Texto>
-        <Texto x={213.5} y={1477} centro nowrap size={16}>&amp;</Texto>
+        <Texto x={214} y={1205} centro nowrap size={16}>
+          Con la bendición de Dios<br />{EVENTO.abuela ? 'y el amor de mi madre y mi abuela.' : 'y el amor de mi madre.'}
+        </Texto>
         <Texto x={213.5} y={1282} centro nowrap size={16}>Mi madre:</Texto>
         <Texto x={213} y={1315} centro nowrap fuente="s" size={34} color={MARINO}>{EVENTO.madre}</Texto>
-        <Texto x={214} y={1433} centro nowrap fuente="s" size={34} color={MARINO}>{EVENTO.padrinos[0]}</Texto>
-        <Texto x={214} y={1510} centro nowrap fuente="s" size={34} color={MARINO}>{EVENTO.padrinos[1]}</Texto>
+        {EVENTO.abuela && (
+          <>
+            <Texto x={213.5} y={1372} centro nowrap size={16}>Mi abuela:</Texto>
+            <Texto x={213} y={1405} centro nowrap fuente="s" size={34} color={MARINO}>{EVENTO.abuela}</Texto>
+          </>
+        )}
+        <Texto x={214} y={1377 + dyAbuela} centro nowrap size={16}>Y la compañía de mis padrinos</Texto>
+        <Texto x={214} y={1433 + dyAbuela} centro nowrap fuente="s" size={34} color={MARINO}>{EVENTO.padrinos[0]}</Texto>
+        <Texto x={213.5} y={1477 + dyAbuela} centro nowrap size={16}>&amp;</Texto>
+        <Texto x={214} y={1510 + dyAbuela} centro nowrap fuente="s" size={34} color={MARINO}>{EVENTO.padrinos[1]}</Texto>
+        <Texto x={214} y={1566 + dyAbuela} centro nowrap size={16}>Tengo el honor de invitarte<br />a celebrar mis<br />XV AÑOS</Texto>
 
         {/* Tarjeta de la fecha */}
         <Texto x={179} y={2475} nowrap size={19} color="#fff">{f.mes}</Texto>
@@ -236,7 +258,7 @@ export default function InvitacionXV({ inv, onResponder }) {
 
         <Deco src={IMG.floresArreglo} x={209} y={1127} bw={218.79} bh={202} w={202} h={218.79} rot={-90} radius="100px 0 0 0"
           crop={{ l: '-75.84%', t: '-8.19%', w: '175.84%', h: '108.23%' }} />
-        <Deco src={IMG.floresArreglo} x={-10} y={1529} bw={192.879} bh={194} w={194} h={192.879} rot={-90} crop={CROP_ARREGLO} />
+        <Deco src={IMG.floresArreglo} x={-10} y={1529 + dyAbuela} bw={192.879} bh={194} w={194} h={192.879} rot={-90} crop={CROP_ARREGLO} />
 
         <Deco src={IMG.flor36} x={303} y={2403} bw={187.046} bh={209.426} w={103} h={183} rot={-33.59} />
         <Deco src={IMG.florRamo} x={-63} y={2849} bw={176.252} bh={184.918} w={120.059} h={144.071} rot={30.22} />
@@ -327,9 +349,11 @@ export default function InvitacionXV({ inv, onResponder }) {
         <Deco src={IMG.iconoMisa} x={112} y={4849} w={100} h={100} revelar="aparecer" />
         <Deco src={IMG.iconoRecepcion} x={216} y={4962} w={85} h={85} revelar="aparecer" />
         <Deco src={IMG.iconoBaile} x={118} y={5236} w={87} h={87} revelar="aparecer" />
-        <Deco src={IMG.lineaItinerario} x={211} y={4892} bw={0} bh={550} w={550} h={2} rot={90} ajuste="fill" revelar="linea" />
+        {/* La línea va del primer corazón al último */}
+        <Deco src={IMG.lineaItinerario} x={211} y={ITINERARIO[0].y} bw={0} bh={ITINERARIO.at(-1).y - ITINERARIO[0].y}
+          w={ITINERARIO.at(-1).y - ITINERARIO[0].y} h={2} rot={90} ajuste="fill" revelar="linea" />
         {ITINERARIO.map((p) => (
-          <Deco key={p.titulo} src={IMG.puntoItinerario} x={206.98} y={p.y - 4.6} w={10.14} h={9.24} ajuste="fill" revelar="aparecer" />
+          <Deco key={p.titulo} src={IMG.puntoItinerario} x={211 - 5.07} y={p.y - 4.6} w={10.14} h={9.24} ajuste="fill" revelar="aparecer" />
         ))}
         <Deco src={IMG.iconoCena} x={234} y={5160} w={67} h={67} revelar="aparecer" />
         <Deco src={IMG.iconoVals} x={107} y={5062} w={87} h={87} revelar="aparecer" />
@@ -343,6 +367,7 @@ export default function InvitacionXV({ inv, onResponder }) {
           alt={`${EVENTO.quinceanera} en su sesión de XV años`} revelar="portada" prioridad />
       </main>
       <Musica src={EVENTO.cancion} />
+      {fase !== 'abierta' && <PantallaCarga avance={avance} listo={listo} onEntrar={entrar} fase={fase} para={inv?.familia} />}
     </div>
   )
 }
