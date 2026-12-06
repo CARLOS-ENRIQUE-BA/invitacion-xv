@@ -48,18 +48,32 @@ export default function Musica({ src }) {
         onPlay={() => setSonando(true)} onPause={() => setSonando(false)} onError={() => setError(true)} />
       <button type="button" className={`musica ${sonando ? 'sonando' : ''}`} onPointerDown={(e) => e.stopPropagation()}
         onClick={alternar} aria-label={sonando ? 'Pausar música' : 'Reproducir música'} aria-pressed={sonando}>
-        <span className="musica-ondas" />
-        <span className="musica-ondas" />
-        {sonando ? (
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" />
-          </svg>
-        ) : (
+        {/* Sonando: ondas doradas y notas musicales que flotan */}
+        <span className="musica-ondas" aria-hidden="true" />
+        <span className="musica-ondas" aria-hidden="true" />
+        <span className="musica-notas" aria-hidden="true">
+          <span>♪</span><span>♫</span><span>♪</span><span>♬</span>
+        </span>
+        {/* En pausa: nota musical */}
+        <span className="musica-nota" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
-            strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            strokeLinecap="round" strokeLinejoin="round">
             <path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="17" cy="16" r="3" />
           </svg>
-        )}
+        </span>
+        {/* Sonando: disco de vinilo girando */}
+        <span className="vinilo" aria-hidden="true">
+          <span className="vinilo-surcos" />
+          <span className="vinilo-brillo" />
+          <span className="vinilo-etiqueta">
+            <span className="vinilo-xv">XV</span>
+          </span>
+        </span>
+        <span className="musica-pausa" aria-hidden="true">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="5" y="4" width="5" height="16" rx="1" /><rect x="14" y="4" width="5" height="16" rx="1" />
+          </svg>
+        </span>
       </button>
     </>
   )
