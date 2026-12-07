@@ -331,7 +331,7 @@ export default function InvitacionXV({ inv, onResponder }) {
 
         {/* Confirmación */}
         <Texto x={214} y={7659} centro nowrap size={16}>Será un honor compartir<br />esta noche tan especial contigo.</Texto>
-        <Texto x={213.5} y={7812} w={265} centro justificado size={16}>
+        <Texto x={213.5} y={7776} w={265} centro justificado size={16}>
           Por organización, les agradeceremos confirmar su asistencia <strong>antes del {EVENTO.fechaLimite}</strong>
         </Texto>
         {EVENTO.fraseFinal && <Texto x={213.5} y={7943} w={265} centro justificado size={16}>{EVENTO.fraseFinal}</Texto>}

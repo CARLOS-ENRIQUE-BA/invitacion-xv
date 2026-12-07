@@ -29,9 +29,6 @@ function PaseGeneral() {
       <PaseFijo />
       <Texto x={213.5} y={7160} w={153} centro size={16} color="#fff">Tu pase personal</Texto>
       <Texto x={213.5} y={7274.5} centro medioY nowrap fuente="s" size={60} color="#c19f4f">XV</Texto>
-      <Texto x={213.5} y={7740} w={280} centro size={13} color="#326e92">
-        Para confirmar tu asistencia, abre el enlace personal que te envié por WhatsApp.
-      </Texto>
     </>
   )
 }
